@@ -124,7 +124,7 @@ export const useWishlist = create<WishlistStore>()(
           return parsed
         },
         setItem: (k, v) => {
-          v.state.ids = [...v.state.ids]
+          ;(v.state as unknown as Record<string, unknown>).ids = [...v.state.ids]
           localStorage.setItem(k, JSON.stringify(v))
         },
         removeItem: (k) => localStorage.removeItem(k),

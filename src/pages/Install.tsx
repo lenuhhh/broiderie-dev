@@ -6,7 +6,7 @@ import {
   MoreVertical, Monitor, Wifi, WifiOff, Bell, Zap, Shield
 } from 'lucide-react'
 import { useSEO } from '@/hooks/useSEO'
-import { getOS, isInStandaloneMode, usePWAInstall } from '@/hooks/usePWA'
+import { getOS, isStandalone, usePWAInstall } from '@/hooks/usePWA'
 
 /* Platform detector */
 function getPlatformDetails() {
@@ -101,7 +101,7 @@ export default function InstallPage() {
   const [platform, setPlatform] = useState<ReturnType<typeof getPlatformDetails> | null>(null)
   const [installed, setInstalled] = useState(false)
   const [activeTab, setActiveTab] = useState<'ios' | 'android' | 'desktop'>('android')
-  const { install, isInstallable } = usePWAInstall()
+  const { installNative: install, canInstall: isInstallable } = usePWAInstall()
 
   useSEO({
     title: 'Встановити додаток Broiderie',
@@ -113,7 +113,7 @@ export default function InstallPage() {
   useEffect(() => {
     const p = getPlatformDetails()
     setPlatform(p)
-    setInstalled(isInStandaloneMode())
+    setInstalled(isStandalone())
     // Auto-select tab based on detected OS
     if (p.os === 'ios')     setActiveTab('ios')
     if (p.os === 'android') setActiveTab('android')
@@ -470,7 +470,7 @@ export default function InstallPage() {
                   Перевірте чи встановлено:
                 </p>
                 {[
-                  { label: 'Відкрито без адресного рядка', ok: isInStandaloneMode() },
+                  { label: 'Відкрито без адресного рядка', ok: isStandalone() },
                   { label: 'Service Worker активний', ok: typeof navigator !== 'undefined' && 'serviceWorker' in navigator },
                   { label: 'Manifest завантажено', ok: true },
                   { label: 'Offline підтримка', ok: typeof navigator !== 'undefined' && 'serviceWorker' in navigator },

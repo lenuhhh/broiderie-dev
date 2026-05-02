@@ -111,7 +111,7 @@ export function usePushNotifications() {
       const reg = await navigator.serviceWorker.ready
       const sub = await reg.pushManager.subscribe({
         userVisibleOnly:      true,
-        applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC),
+        applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC).buffer as ArrayBuffer,
       })
 
       setSubscription(sub)
@@ -156,10 +156,11 @@ export function usePushNotifications() {
       body:               payload.body,
       icon:               payload.icon  || '/icon-192.png',
       badge:              payload.badge || '/badge-72.png',
-      image:              payload.image,
       tag:                payload.tag || 'broiderie',
       data:               { url: payload.url || '/', ...payload.data },
-      actions:            payload.actions as NotificationAction[],
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      ...(payload.image ? { image: payload.image } as any : {}),
+      actions:            payload.actions as { action: string; title: string }[],
       vibrate:            payload.vibrate || [200, 100, 200],
       requireInteraction: payload.requireInteraction || false,
     })

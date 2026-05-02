@@ -87,7 +87,7 @@ export default function Cart() {
                   ['Товари:', `${t.toLocaleString()} ₴`],
                   ['Доставка:', delivery === 0 ? 'Безкоштовно' : `${delivery} ₴`],
                   s > 0 ? ['Економія:', `−${s.toLocaleString()} ₴`] : null,
-                ].filter(Boolean).map(([k, v]) => (
+                ].filter((x): x is string[] => Array.isArray(x)).map(([k, v]) => (
                   <div key={k as string} className="flex justify-between text-[14px]" style={{ color: k === 'Економія:' ? 'var(--sage)' : 'var(--t1)' }}>
                     <span>{k}</span><span>{v as string}</span>
                   </div>
@@ -103,7 +103,7 @@ export default function Cart() {
               </div>
               <div className="flex mb-4" style={{ border: '1px solid var(--bd)' }}>
                 <input placeholder="Промокод" style={{ flex: 1, background: 'none', border: 'none', outline: 'none', padding: '11px 14px', fontSize: 13, color: 'var(--t0)', fontFamily: 'Jost, sans-serif' }} />
-                <button style={{ background: 'none', borderLeft: '1px solid var(--bd)', border: 'none', borderLeft: '1px solid var(--bd)', padding: '11px 14px', fontSize: 11, color: 'var(--gold-d)', letterSpacing: 1 }}>OK</button>
+                <button style={{ background: 'none', border: 'none', borderLeft: '1px solid var(--bd)', padding: '11px 14px', fontSize: 11, color: 'var(--gold-d)', letterSpacing: 1 }}>OK</button>
               </div>
               <Link to="/checkout" className="btn-dark w-full justify-center" style={{ display: 'flex', marginBottom: 12 }}>
                 Оформити замовлення <ArrowRight size={16} />

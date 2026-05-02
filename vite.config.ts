@@ -31,24 +31,15 @@ export default defineConfig({
     rollupOptions: {
       output: {
         // Manual chunks — split vendor libs for better caching
-        manualChunks: {
-          // React core — rarely changes, long cache
-          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
-
-          // Framer Motion — large but cacheable
-          'vendor-motion': ['framer-motion'],
-
-          // Supabase — separate since it's auth/data
-          'vendor-supabase': ['@supabase/supabase-js'],
-
-          // UI utilities
-          'vendor-ui': ['lucide-react', 'clsx', 'react-hook-form', 'react-hot-toast'],
-
-          // State
-          'vendor-state': ['zustand'],
-
-          // Utilities
-          'vendor-utils': ['date-fns', 'react-intersection-observer'],
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            if (id.includes('react') || id.includes('react-dom') || id.includes('react-router-dom')) return 'vendor-react'
+            if (id.includes('framer-motion')) return 'vendor-motion'
+            if (id.includes('@supabase')) return 'vendor-supabase'
+            if (id.includes('lucide-react') || id.includes('clsx') || id.includes('react-hook-form') || id.includes('react-hot-toast')) return 'vendor-ui'
+            if (id.includes('zustand')) return 'vendor-state'
+            if (id.includes('date-fns') || id.includes('react-intersection-observer')) return 'vendor-utils'
+          }
         },
 
         // Asset naming for cache busting
@@ -59,7 +50,7 @@ export default defineConfig({
     },
 
     // Minification
-    minify: 'esbuild',
+    minify: 'oxc',
 
     // Optimize dependencies
     reportCompressedSize: true,

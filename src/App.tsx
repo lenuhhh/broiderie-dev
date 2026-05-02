@@ -88,13 +88,13 @@ export default function App() {
     const loadProfile = async (user: { id: string; email?: string | null; user_metadata?: Record<string, unknown> }) => {
       try {
         const { data } = await withTimeout(
-          supabase.from('profiles').select('*').eq('id', user.id).maybeSingle(),
+          supabase.from('profiles').select('*').eq('id', user.id).maybeSingle() as unknown as Promise<{ data: Record<string, unknown> | null }>,
           8000
         )
         if (!mounted) return
 
         if (data) {
-          setProfile(data)
+          setProfile(data as never)
           return
         }
 

@@ -7,7 +7,7 @@ const GA_ID    = 'G-XXXXXXXXXX'   // Replace with real GA4 ID
 const META_ID  = '000000000000'   // Replace with real Meta Pixel ID
 const HJ_ID    = 0               // Replace with Hotjar ID
 
-type EventParams = Record<string, string | number | boolean | undefined>
+type EventParams = Record<string, unknown>
 
 /* ── GA4 ─────────────────────────────────────────────────────────────── */
 declare global {
@@ -55,10 +55,11 @@ export function initAnalytics() {
   // eslint-disable-next-line
   ;(function(f: Window, b: Document, e: string, v: string, n?: Element, t?: Element, s?: Element) {
     if ((f as unknown as Record<string, unknown>).fbq) return
-    const fbq = (f as unknown as Record<string, unknown>).fbq = function() {
-      ;(fbq as unknown as Record<string, unknown>).callMethod
-        ? (fbq as unknown as Record<string, unknown>).callMethod(...Array.from(arguments))
-        : ((fbq as unknown as Record<string, unknown>).queue as unknown[]).push(Array.from(arguments))
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const fbq: any = (f as unknown as Record<string, unknown>).fbq = function() {
+      fbq.callMethod
+        ? fbq.callMethod(...Array.from(arguments))
+        : fbq.queue.push(Array.from(arguments))
     }
     ;(fbq as unknown as Record<string, unknown>).push = fbq
     ;(fbq as unknown as Record<string, unknown>).loaded = !0

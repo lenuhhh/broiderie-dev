@@ -5,9 +5,9 @@
 
 declare global {
   interface Window {
-    dataLayer: unknown[]
-    gtag: (...args: unknown[]) => void
-    fbq: (...args: unknown[]) => void
+    dataLayer?: unknown[]
+    gtag?: (...args: unknown[]) => void
+    fbq?: (...args: unknown[]) => void
   }
 }
 
@@ -27,7 +27,7 @@ export function initAnalytics() {
     document.head.appendChild(s)
 
     window.dataLayer = window.dataLayer || []
-    window.gtag = function() { window.dataLayer.push(arguments) }
+    window.gtag = function() { window.dataLayer!.push(arguments) }
     window.gtag('js', new Date())
     window.gtag('config', GA4_ID, {
       page_title: document.title,
@@ -55,8 +55,8 @@ export function initAnalytics() {
       const s = b.getElementsByTagName(e)[0]
       s.parentNode?.insertBefore(t, s)
     })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js')
-    window.fbq('init', META_PIXEL)
-    window.fbq('track', 'PageView')
+    window.fbq?.('init', META_PIXEL)
+    window.fbq?.('track', 'PageView')
   }
 }
 
