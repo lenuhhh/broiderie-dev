@@ -1,0 +1,12 @@
+// ── CATALOG ──────────────────────────────────────────────────────────
+export { default as Catalog } from './Catalog.page'
+export { default as ProductPage } from './ProductPage.page'
+export { default as Cart } from './Cart.page'
+export { default as Checkout } from './Checkout.page'
+export { default as Wishlist } from './Wishlist.page'
+export { default as Story } from './Story.page'
+export { default as Blog } from './Blog.page'
+export { default as BlogPost } from './BlogPost.page'
+export { default as Contact } from './Contact.page'
+export { default as Admin } from './Admin.page'
+export { default as NotFound } from './NotFound.page'

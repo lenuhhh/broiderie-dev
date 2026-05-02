@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    @media (prefers-color-scheme: light) {
+      .bg { fill: #f5f0e8; }
+      .gold { stroke: #9b7940; fill: #9b7940; }
+      .gold-only { fill: #9b7940; }
+      .ring { stroke: #9b7940; fill: none; }
+    }
+    @media (prefers-color-scheme: dark), (prefers-color-scheme: no-preference) {
+      .bg { fill: #1a1612; }
+      .gold { stroke: #c9a96e; fill: #c9a96e; }
+      .gold-only { fill: #c9a96e; }
+      .ring { stroke: #c9a96e; fill: none; }
+    }
+  </style>
+
+  <!-- Background -->
+  <rect class="bg" width="32" height="32" rx="6"/>
+
+  <!-- Outer ornament ring -->
+  <circle class="ring" cx="16" cy="16" r="11" stroke-width="0.55" opacity="0.3"/>
+
+  <!-- 8 ornament dots on ring -->
+  <circle class="gold-only" cx="16"   cy="5"    r="0.9" opacity="0.65"/>
+  <circle class="gold-only" cx="23.8" cy="8.2"  r="0.7" opacity="0.5"/>
+  <circle class="gold-only" cx="27"   cy="16"   r="0.9" opacity="0.65"/>
+  <circle class="gold-only" cx="23.8" cy="23.8" r="0.7" opacity="0.5"/>
+  <circle class="gold-only" cx="16"   cy="27"   r="0.9" opacity="0.65"/>
+  <circle class="gold-only" cx="8.2"  cy="23.8" r="0.7" opacity="0.5"/>
+  <circle class="gold-only" cx="5"    cy="16"   r="0.9" opacity="0.65"/>
+  <circle class="gold-only" cx="8.2"  cy="8.2"  r="0.7" opacity="0.5"/>
+
+  <!-- Needle body (rotated -40deg, centered) -->
+  <g transform="translate(16,16) rotate(-40)">
+    <!-- Needle shaft -->
+    <rect class="ring" x="-1.3" y="-9.5" width="2.6" height="19" rx="1.3" stroke-width="1.1"/>
+    <!-- Eye of needle (hole at top) -->
+    <ellipse class="ring" cx="0" cy="-7.5" rx="0.85" ry="1.2" stroke-width="0.85"/>
+    <!-- Needle tip highlight -->
+    <circle class="gold-only" cx="0" cy="8.5" r="1.35" opacity="0.95"/>
+  </g>
+
+  <!-- Thread — flowing curve from needle eye -->
+  <path class="ring" d="M 20.5 9 Q 25.5 12 24 18 Q 22.5 22.5 18 25"
+        stroke-width="1.05" stroke-linecap="round"/>
+  <!-- Thread end dot (knot) -->
+  <circle class="gold-only" cx="18" cy="25" r="1.3"/>
+
+</svg>
